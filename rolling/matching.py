@@ -71,10 +71,8 @@ class Match(PolynomialHash):
 
     @property
     def current_value(self):
-        if self._hash not in self._hash_match:
-            return False
-        return any(is_equal(self._buffer, seq) for seq in self._hash_match[self._hash])
+        pass
 
 
 def is_equal(seq_1, seq_2):
-    return all(s1 == s2 for s1, s2 in zip(seq_1, seq_2))
+    pass

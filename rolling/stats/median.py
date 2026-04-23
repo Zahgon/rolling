@@ -67,19 +67,7 @@ class Median(RollingObject):
 
     def _init_fixed(self):
         # update buffer and skiplist with initial values
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
-
-        try:
-            # insert a dummy value (the last element seen) so that
-            # the window is full and iterator works as expected
-            self._buffer.appendleft(new)
-            self._tracker.insert(new)
-        except UnboundLocalError:
-            # if we didn't see any elements (the iterable had no
-            # elements or just one element), just use 0 instead
-            self._buffer.appendleft(0)
-            self._tracker.insert(0)
+        pass
 
     def _init_variable(self):
         # no further initialisation required for variable-size windows
@@ -88,28 +76,19 @@ class Median(RollingObject):
     _init_indexed = _init_variable
 
     def _update_window(self, new):
-        old = self._buffer.popleft()
-        self._tracker.remove(old)
-        self._tracker.insert(new)
-        self._buffer.append(new)
+        pass
 
     def _add_new(self, new):
-        self._tracker.insert(new)
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        self._tracker.remove(old)
+        pass
 
     @property
     def current_value(self):
-        if self._obs % 2 == 1:
-            return self._tracker[self._obs // 2]
-        else:
-            i = self._obs // 2
-            return (self._tracker[i] + self._tracker[i - 1]) / 2
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 

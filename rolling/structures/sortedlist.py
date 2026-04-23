@@ -19,13 +19,10 @@ class SortedList(MutableSequence):
         self._list = []
 
     def remove(self, value):
-        index = bisect.bisect_left(self._list, value)
-        if index >= len(self) or self._list[index] != value:
-            raise ValueError(f"Value not found: {value}")
-        self._list.pop(index)
+        pass
 
     def insert(self, value):
-        bisect.insort(self._list, value)
+        pass
 
     def __len__(self):
         return len(self._list)

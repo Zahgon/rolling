@@ -40,46 +40,17 @@ class BiCounter(Mapping):
                 self.increment(item)
 
     def increment(self, item):
-        freq = self.item_to_freq.get(item, 0)
-
-        if freq > 0:
-            self.freq_to_items[freq].remove(item)
-
-        self.freq_to_items[freq + 1].add(item)
-        self.item_to_freq[item] += 1
-        # if the item was had the largest count, increment largest_count
-        if freq == self.largest_count:
-            self.largest_count += 1
-        # remove the freq if there are no items in the set
-        if not self.freq_to_items[freq]:
-            del self.freq_to_items[freq]
+        pass
 
     def decrement(self, item):
-        freq = self.item_to_freq.get(item, 0)
-        # if the item in not there already, we are done
-        if not freq:
-            return
-
-        self.freq_to_items[freq].remove(item)
-
-        if freq > 1:
-            self.freq_to_items[freq - 1].add(item)
-            self.item_to_freq[item] -= 1
-        else:
-            del self.item_to_freq[item]
-
-        # if the item was the single most common item, decrement the
-        # largest_count and then delete the freq key
-        if not self.get_most_common():
-            self.largest_count -= 1
-            del self.freq_to_items[freq]
+        pass
 
     def get_most_common(self):
         """
         Return the item(s) with the highest frequency.
 
         """
-        return self.freq_to_items[self.largest_count]
+        pass
 
     def __iter__(self):
         return iter(self.item_to_freq)

@@ -87,64 +87,24 @@ class Entropy(RollingObject):
         super().__init__(iterable, window_size)
 
     def _init_fixed(self):
-        self._entropy = 0.0
-        self._summands = {}
-
-        head = islice(self._iterator, self.window_size - 1)
-        self._buffer = deque(head, maxlen=self.window_size)
-
-        counts = Counter(self._buffer)
-
-        for value, count in counts.items():
-            x = self._compute_summand(value, count)
-            self._summands[value] = (count, x)
-            self._entropy -= x
-
-        # insert a dummy value that is removed when next() is called
-        self._buffer.appendleft(object)
-        self._summands[object] = (1, 0)
+        pass
 
     def _init_variable(self):
         raise NotImplementedError("Entropy not implemented for variable windows")
 
     def _update_window(self, new):
-        old = self._buffer[0]
-        self._buffer.append(new)
-
-        # if there's nothing to update just return
-        if old == new:
-            return
-
-        # remove old summand's contribution to entropy
-        count, summand = self._summands[old]
-        self._entropy += summand
-
-        if count == 1:
-            del self._summands[old]
-        else:
-            x = self._compute_summand(old, count-1)
-            self._summands[old] = (count-1, x)
-            self._entropy -= x
-
-        # update new summand's contribution to entropy
-        count, summand = self._summands.get(new, (0, 0))
-        x = self._compute_summand(new, count+1)
-        self._summands[new] = (count+1, x)
-        self._entropy += summand - x
+        pass
 
     def _compute_summand(self, value, count):
-        p = count / self.window_size
-        if self.reference_distribution is None:
-            return p * self._log(p)
-        return p * self._log(p / self.reference_distribution[value])
+        pass
 
     @property
     def current_value(self):
-        return abs(self._entropy)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 
     # Required, but unused as variable windows not supported
     def _add_new(self):

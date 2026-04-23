@@ -67,15 +67,11 @@ class Monotonic(All):
         super().__init__(iterable, window_size, window_type)
 
     def _add_new(self, new):
-        new_ = self._compare(self._previous, new)
-        super()._add_new(new_)
-        self._previous = new
+        pass
 
     def _update_window(self, new):
-        new_ = self._compare(self._previous, new)
-        super()._update_window(new_)
-        self._previous = new
+        pass
 
     @property
     def current_value(self):
-        return self._i - self._window_obs >= self._last_false - 1
+        pass

@@ -46,57 +46,30 @@ class Var(RollingObject):
         super().__init__(iterable, window_size, window_type)
 
     def _init_fixed(self):
-        if self.window_size <= self.ddof:
-            raise ValueError("window_size must be greater than ddof")
-
-        self._buffer = deque(maxlen=self.window_size)
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
-
-        # insert mean at the start of the buffer so that the
-        # the first call to update returns the correct value
-        self._buffer.appendleft(self._mean)
+        pass
 
     def _init_variable(self):
-        self._buffer = deque(maxlen=self.window_size)
+        pass
 
     def _init_indexed(self):
-        self._buffer = deque()
+        pass
 
     def _add_new(self, new):
-        self._buffer.append(new)
-        delta = new - self._mean
-        self._mean += delta / self._obs
-        self._sslm += delta * (new - self._mean)
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        delta = old - self._mean
-        self._mean -= delta / self._obs
-        self._sslm -= delta * (old - self._mean)
+        pass
 
     def _update_window(self, new):
-        old = self._buffer[0]
-        self._buffer.append(new)
-        delta = new - old
-        delta_old = old - self._mean
-        self._mean += delta / self._obs
-        delta_new = new - self._mean
-        self._sslm += delta * (delta_old + delta_new)
+        pass
 
     @property
     def current_value(self):
-        if self._obs <= self.ddof:
-            return float("nan")
-        elif self._sslm < 0:
-            self._sslm = 0.0
-            return 0.0
-        else:
-            return self._sslm / (self._obs - self.ddof)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 
 
 class Std(Var):
@@ -137,5 +110,4 @@ class Std(Var):
 
     @property
     def current_value(self):
-        variance = super().current_value
-        return sqrt(variance)
+        pass

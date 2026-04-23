@@ -45,51 +45,27 @@ class Min(RollingObject):
     # values with a new value, rather than appending the value
 
     def _init_fixed(self):
-        self._i = -1
-        self._window_obs = 0
-        self._buffer = deque()
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
+        pass
 
     def _init_variable(self):
-        self._i = -1
-        self._window_obs = 0
-        self._buffer = deque()
+        pass
 
     def _update_window(self, new):
-        self._i += 1
-        new_pair = (new, self._i + self.window_size)
-        # remove larger values from the end of the buffer
-        while self._buffer and _value(self._buffer[-1]) >= new:
-            self._buffer.pop()
-        self._buffer.append(new_pair)
-        # remove any minima that die on this iteration
-        if _death(self._buffer[0]) <= self._i:
-            self._buffer.popleft()
+        pass
 
     def _add_new(self, new):
-        self._i += 1
-        self._window_obs += 1
-        new_pair = (new, self._i + self.window_size)
-        # remove larger values from the end of the buffer
-        while self._buffer and _value(self._buffer[-1]) >= new:
-            self._buffer.pop()
-        self._buffer.append(new_pair)
+        pass
 
     def _remove_old(self):
-        self._i += 1
-        self._window_obs -= 1
-        # remove any minima that die on this iteration
-        while _death(self._buffer[0]) <= self._i:
-            self._buffer.popleft()
+        pass
 
     @property
     def _obs(self):
-        return self._window_obs
+        pass
 
     @property
     def current_value(self):
-        return _value(self._buffer[0])
+        pass
 
     def _init_indexed(self):
         raise NotImplementedError("window_type='indexed'")
@@ -130,51 +106,27 @@ class Max(RollingObject):
     # values with a new value, rather than appending the value
 
     def _init_fixed(self):
-        self._i = -1
-        self._window_obs = 0
-        self._buffer = deque()
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
-        self._i = -1
-        self._window_obs = 0
+        pass
 
     def _update_window(self, new):
-        self._i += 1
-        new_pair = (new, self._i + self.window_size)
-        # remove smaller values from the end of the buffer
-        while self._buffer and _value(self._buffer[-1]) <= new:
-            self._buffer.pop()
-        self._buffer.append(new_pair)
-        # remove any maxima that die on this iteration
-        if _death(self._buffer[0]) <= self._i:
-            self._buffer.popleft()
+        pass
 
     def _add_new(self, new):
-        self._i += 1
-        self._window_obs += 1
-        new_pair = (new, self._i + self.window_size)
-        # remove smaller values from the end of the buffer
-        while self._buffer and _value(self._buffer[-1]) <= new:
-            self._buffer.pop()
-        self._buffer.append(new_pair)
+        pass
 
     def _remove_old(self):
-        self._i += 1
-        self._window_obs -= 1
-        # remove any maxima that die on this iteration
-        while _death(self._buffer[0]) <= self._i:
-            self._buffer.popleft()
+        pass
 
     @property
     def _obs(self):
-        return self._window_obs
+        pass
 
     @property
     def current_value(self):
-        return _value(self._buffer[0])
+        pass
 
     def _init_indexed(self):
         raise NotImplementedError("window_type='indexed'")
@@ -212,46 +164,27 @@ class MinHeap(RollingObject):
     """
 
     def _init_fixed(self):
-        head = islice(self._iterator, self.window_size - 1)
-        # faster to create the heap this way, rather than repeat _add_new()
-        self._heap = [(value, i + self.window_size) for i, value in enumerate(head)]
-        heapify(self._heap)
-        self._i = len(self._heap) - 1
-        self._window_obs = len(self._heap)
+        pass
 
     def _init_variable(self):
-        self._heap = []
-        self._i = -1
-        self._window_obs = 0
+        pass
 
     def _update_window(self, new):
-        self._i += 1
-        new_pair = (new, self._i + self.window_size)
-        heappush(self._heap, new_pair)
-        # remove any minima that die on this iteration
-        while _death(self._heap[0]) <= self._i:
-            heappop(self._heap)
+        pass
 
     def _add_new(self, new):
-        self._i += 1
-        self._window_obs += 1
-        new_pair = (new, self._i + self.window_size)
-        heappush(self._heap, new_pair)
+        pass
 
     def _remove_old(self):
-        self._i += 1
-        self._window_obs -= 1
-        # remove any minima that die on this iteration
-        while _death(self._heap[0]) <= self._i:
-            heappop(self._heap)
+        pass
 
     @property
     def _obs(self):
-        return self._window_obs
+        pass
 
     @property
     def current_value(self):
-        return _value(self._heap[0])
+        pass
 
     def _init_indexed(self):
         raise NotImplementedError("window_type='indexed'")

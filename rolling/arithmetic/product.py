@@ -41,65 +41,26 @@ class Product(RollingObject):
     """
 
     def _init_fixed(self):
-        head = islice(self._iterator, self.window_size - 1)
-        self._buffer = deque(head)
-        self._zero_count = 0
-
-        prod = 1
-
-        for value in self._buffer:
-            if value:
-                prod *= value
-            else:
-                self._zero_count += 1
-
-        self._buffer.appendleft(1)
-        self._product = prod
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
-        self._zero_count = 0
-        self._product = 1
+        pass
 
     _init_indexed = _init_variable
 
     def _update_window(self, new):
-        old = self._buffer.popleft()
-        self._buffer.append(new)
-
-        if old:
-            self._product /= old
-        else:
-            self._zero_count -= 1
-
-        if new:
-            self._product *= new
-        else:
-            self._zero_count += 1
+        pass
 
     def _add_new(self, new):
-        self._buffer.append(new)
-
-        if new:
-            self._product *= new
-        else:
-            self._zero_count += 1
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-
-        if old:
-            self._product /= old
-        else:
-            self._zero_count -= 1
+        pass
 
     @property
     def current_value(self):
-        if self._zero_count:
-            return 0
-        else:
-            return self._product
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass

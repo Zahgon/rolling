@@ -59,49 +59,14 @@ class RollingObject(Iterator):
         )
 
     def _next_fixed(self):
-        new = next(self._iterator)
-        self._update_window(new)
-        return self.current_value
+        pass
 
     def _next_variable(self):
         # while the window size is not reached, add new values
-        if not self._filled and self._obs < self.window_size:
-            new = next(self._iterator)
-            self._add_new(new)
-            self._filled = self._obs == self.window_size
-            return self.current_value
-
-        # once the window size is reached, consider fixed until iterator ends
-        try:
-            return self._next_fixed()
-
-        # if the iterator finishes, remove the oldest values one at a time
-        except StopIteration:
-            if self._obs == 1:
-                raise
-            else:
-                self._remove_old()
-                return self.current_value
+        pass
 
     def _next_indexed(self):
-        new_index, new_value = next(self._iterator)
-
-        if self.index_buffer and new_index < self.index_buffer[-1]:
-            raise ValueError(
-                "Next index must be greater than or equal to last added index: "
-                f"{new_index} < {self.index_buffer[0]}"
-            )
-
-        self.index_buffer.append(new_index)
-        self._add_new(new_value)
-
-        min_index = new_index - self.window_size
-
-        while self.index_buffer and self.index_buffer[0] <= min_index:
-            self._remove_old()
-            self.index_buffer.popleft()
-
-        return self.current_value
+        pass
 
     def __next__(self):
 
@@ -130,10 +95,7 @@ class RollingObject(Iterator):
         maximum size again.
 
         """
-        self._iterator = chain(self._iterator, iterable)
-
-        if self.window_type == "variable":
-            self._filled = False
+        pass
 
     @property
     @abc.abstractmethod
@@ -200,9 +162,4 @@ def _validate_window_size(window_size, window_type):
     """
     Check if k is a positive integer
     """
-    if window_type in {"fixed", "variable"}:
-        if not isinstance(window_size, int):
-            raise TypeError(f"window_size must be integer type, got {type(window_size).__name__}")
-        if window_size <= 0:
-            raise ValueError("window_size must be positive")
-    return window_size
+    pass

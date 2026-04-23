@@ -73,35 +73,27 @@ class PolynomialHash(RollingObject):
         super().__init__(iterable, window_size, window_type)
 
     def _init_fixed(self):
-        self._buffer = deque([0])
-        for val in islice(self._iterator, self.window_size - 1):
-            self._add_new(val)
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
+        pass
 
     def _add_new(self, new):
-        self._hash *= self._base
-        self._hash += hash(new)
-        self._hash %= self._mod
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        self._hash -= hash(old) * pow(self._base, self._obs, self._mod)
-        self._hash %= self._mod
+        pass
 
     def _update_window(self, new):
-        self._remove_old()
-        self._add_new(new)
+        pass
 
     @property
     def current_value(self):
-        return self._hash
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 
     def _init_indexed(self):
         raise NotImplementedError("window_type='indexed'")

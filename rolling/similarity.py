@@ -66,9 +66,7 @@ class JaccardIndex(RollingObject):
         super().__init__(iterable, window_size, window_type)
 
     def _init_fixed(self):
-        self._buffer.append(None)
-        for val in islice(self._iterator, self.window_size - 1):
-            self._add_new(val)
+        pass
 
     def _init_variable(self):
         pass
@@ -76,28 +74,18 @@ class JaccardIndex(RollingObject):
     _init_indexed = _init_variable
 
     def _add_new(self, new):
-        self._buffer.append(new)
-        self._union[new] += 1
-        if new in self._target_set:
-           self._intersection[new] += 1 
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        for mapping in (self._intersection, self._union):
-            if old in mapping:
-                if mapping[old] <= 1:
-                    del mapping[old]
-                else:
-                    mapping[old] -= 1
+        pass
 
     def _update_window(self, new):
-        self._remove_old()
-        self._add_new(new)
+        pass
 
     @property
     def current_value(self):
-        return len(self._intersection) / len(self._union)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass

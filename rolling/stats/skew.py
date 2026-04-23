@@ -37,77 +37,27 @@ class Skew(RollingObject):
     """
 
     def _init_fixed(self):
-        if self.window_size <= 2:
-            raise ValueError("window_size must be greater than 2")
-
-        self._buffer = deque(maxlen=self.window_size)
-        self._x1 = 0.0
-        self._x2 = 0.0
-        self._x3 = 0.0
-
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
-
-        # insert zero at the start of the buffer so that the
-        # the first call to update returns the correct value
-        self._buffer.appendleft(0)
+        pass
 
     def _init_variable(self):
-        if self.window_size <= 2:
-            raise ValueError("window_size must be greater than 2")
-
-        self._buffer = deque(maxlen=self.window_size)
-        self._x1 = 0.0
-        self._x2 = 0.0
-        self._x3 = 0.0
+        pass
 
     def _init_indexed(self):
-        self._buffer = deque()
-        self._x1 = 0.0
-        self._x2 = 0.0
-        self._x3 = 0.0
+        pass
 
     def _add_new(self, new):
-        self._buffer.append(new)
-
-        self._x1 += new
-        self._x2 += new * new
-        self._x3 += new * new * new
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-
-        self._x1 -= old
-        self._x2 -= old * old
-        self._x3 -= old * old * old
+        pass
 
     def _update_window(self, new):
-        old = self._buffer[0]
-        self._buffer.append(new)
-
-        self._x1 += new - old
-        self._x2 += new * new - old * old
-        self._x3 += new * new * new - old * old * old
+        pass
 
     @property
     def current_value(self):
-        N = self._obs
-
-        if N < 3:
-            return float("nan")
-
-        # compute moments
-        A = self._x1 / N
-        B = self._x2 / N - A * A
-        C = self._x3 / N - A * A * A - 3 * A * B
-
-        if B <= 1e-14:
-            return float("nan")
-
-        R = sqrt(B)
-
-        return (sqrt(N * (N - 1)) * C) / ((N - 2) * R * R * R)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass

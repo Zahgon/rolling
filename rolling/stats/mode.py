@@ -51,42 +51,28 @@ class Mode(RollingObject):
         super().__init__(iterable, window_size, window_type)
 
     def _init_fixed(self):
-        self._buffer = deque(maxlen=self.window_size)
-        for item in islice(self._iterator, self.window_size - 1):
-            self._add_new(item)
-
-        # insert a value to be removed on the first call to update
-        self._buffer.appendleft("DUMMY_VALUE")
-        self._bicounter.increment("DUMMY_VALUE")
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
+        pass
 
     _init_indexed = _init_variable
 
     def _update_window(self, new):
-        old = self._buffer.popleft()
-        self._bicounter.decrement(old)
-        self._bicounter.increment(new)
-        self._buffer.append(new)
+        pass
 
     def _add_new(self, new):
-        self._bicounter.increment(new)
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        self._bicounter.decrement(old)
+        pass
 
     @property
     def current_value(self):
-        if self.return_count:
-            return self._bicounter.get_most_common(), self._bicounter.largest_count
-        else:
-            return self._bicounter.get_most_common()
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 
 

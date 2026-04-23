@@ -40,32 +40,26 @@ class Sum(RollingObject):
 
     """
     def _init_fixed(self):
-        head = islice(self._iterator, self.window_size - 1)
-        self._buffer = deque(head, maxlen=self.window_size)
-        self._buffer.appendleft(0)
-        self._sum = sum(self._buffer)
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
-        self._sum = 0
+        pass
 
     _init_indexed = _init_variable
 
     def _update_window(self, new):
-        self._sum += new - self._buffer.popleft()
-        self._buffer.append(new)
+        pass
 
     def _add_new(self, new):
-        self._sum += new
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        self._sum -= self._buffer.popleft()
+        pass
 
     @property
     def current_value(self):
-        return self._sum
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass

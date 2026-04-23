@@ -41,36 +41,27 @@ class Nunique(RollingObject):
     """
 
     def _init_fixed(self):
-        head = islice(self._iterator, self.window_size - 1)
-        self._buffer = deque(head)
-        # append a dummy value that is removed when next() is called
-        self._buffer.appendleft("dummy_value")
-        self._counter = Counter(self._buffer)
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
-        self._counter = Counter()
+        pass
 
     _init_indexed = _init_variable
 
     def _update_window(self, new):
         # remove oldest value before appending new to buffer
-        self._remove_old()
-        self._counter[new] += 1
-        self._buffer.append(new)
+        pass
 
     def _add_new(self, new):
-        self._counter[new] += 1
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        old = self._buffer.popleft()
-        self._counter -= Counter([old])
+        pass
 
     @property
     def current_value(self):
-        return len(self._counter)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass

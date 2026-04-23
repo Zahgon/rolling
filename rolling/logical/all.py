@@ -40,38 +40,27 @@ class All(RollingObject):
     """
 
     def _init_fixed(self):
-        self._i = -1
-        self._window_obs = 1
-        self._last_false = -1
-        for new in islice(self._iterator, self.window_size - 1):
-            self._add_new(new)
+        pass
 
     def _init_variable(self):
-        self._i = -1
-        self._window_obs = 0
-        self._last_false = -1
+        pass
 
     def _add_new(self, new):
-        self._i += 1
-        self._window_obs += 1
-        if not new:
-            self._last_false = self._i
+        pass
 
     def _update_window(self, new):
-        self._i += 1
-        if not new:
-            self._last_false = self._i
+        pass
 
     def _remove_old(self):
-        self._window_obs -= 1
+        pass
 
     @property
     def _obs(self):
-        return self._window_obs
+        pass
 
     @property
     def current_value(self):
-        return self._i - self._window_obs >= self._last_false
+        pass
 
     def _init_indexed(self):
         raise NotImplementedError("window_type='indexed'")

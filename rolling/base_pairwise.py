@@ -30,31 +30,11 @@ class RollingPairwise(Iterator):
         )
 
     def _next_fixed(self):
-        new_1 = next(self._iterator_1)
-        new_2 = next(self._iterator_2)
-        self._update_window(new_1, new_2)
-        return self.current_value
+        pass
 
     def _next_variable(self):
         # while the window size is not reached, add new values
-        if not self._filled and self._obs < self.window_size:
-            new_1 = next(self._iterator_1)
-            new_2 = next(self._iterator_2)
-            self._add_new(new_1, new_2)
-            self._filled = self._obs == self.window_size
-            return self.current_value
-
-        # once the window size is reached, consider fixed until iterator ends
-        try:
-            return self._next_fixed()
-
-        # if the iterator finishes, remove the oldest values one at a time
-        except StopIteration:
-            if self._obs == 1:
-                raise
-            else:
-                self._remove_old()
-                return self.current_value
+        pass
 
     def __next__(self):
 
@@ -122,8 +102,4 @@ def _validate_window_size(k):
     """
     Check if k is a positive integer
     """
-    if not isinstance(k, int):
-        raise TypeError(f"window_size must be integer type, got {type(k).__name__}")
-    if k <= 0:
-        raise ValueError("window_size must be positive")
-    return k
+    pass

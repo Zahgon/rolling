@@ -54,31 +54,29 @@ class Apply(RollingObject):
         self._operation = operation
 
     def _init_fixed(self):
-        self._buffer = deque([None])
-        self._buffer.extend(islice(self._iterator, self.window_size - 1))
+        pass
 
     def _init_variable(self):
-        self._buffer = deque()
+        pass
 
     _init_indexed = _init_variable
 
     @property
     def current_value(self):
-        return self._operation(self._buffer)
+        pass
 
     def _add_new(self, new):
-        self._buffer.append(new)
+        pass
 
     def _remove_old(self):
-        self._buffer.popleft()
+        pass
 
     def _update_window(self, new):
-        self._add_new(new)
-        self._remove_old()
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer)
+        pass
 
     def __repr__(self):
         return "Rolling(operation='{}', window_size={}, window_type='{}')".format(

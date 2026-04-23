@@ -45,33 +45,27 @@ class ApplyPairwise(RollingPairwise):
         super().__init__(iterable_1, iterable_2, window_size=window_size, window_type=window_type)
 
     def _init_fixed(self):
-        pairs = zip(self._iterator_1, self._iterator_2)
-        for item_1, item_2 in islice(pairs, self.window_size-1):
-            self._buffer_1.append(item_1)
-            self._buffer_2.append(item_2)
+        pass
 
     def _init_variable(self):
         pass # no action required
 
     @property
     def current_value(self):
-        return self._function(self._buffer_1, self._buffer_2)
+        pass
 
     def _add_new(self, new_1, new_2):
-        self._buffer_1.append(new_1)
-        self._buffer_2.append(new_2)
+        pass
 
     def _remove_old(self):
-        self._buffer_1.popleft()
-        self._buffer_2.popleft()
+        pass
 
     def _update_window(self, new_1, new_2):
-        self._buffer_1.append(new_1)
-        self._buffer_2.append(new_2)
+        pass
 
     @property
     def _obs(self):
-        return len(self._buffer_1)
+        pass
 
     def __repr__(self):
         return "RollingPairwise(operation='{}', window_size={}, window_type='{}')".format(
